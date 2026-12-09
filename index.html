@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AC finder app</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="data.js" defer></script>
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+    <main class="page-shell">
+        <header class="page-header">
+            <h1>AC Finder</h1>
+            <p class="intro">Filter the catalogue, compare specifications and open the original listings before making your decision.</p>
+        </header>
+
+        <section class="filter-panel" aria-label="Filter air conditioners">
+            <div class="filter-heading">
+                <h2>Filter models</h2>
+                <button class="reset-button" id="reset-filters" type="button">Reset</button>
+            </div>
+
+            <div class="primary-filters">
+                <label class="field search-field">
+                    <span class="field-label">Search</span>
+                    <input id="search" type="search" placeholder="Brand, model or feature" autocomplete="off">
+                </label>
+
+                <label class="field capacity-field">
+                    <span class="field-label">Capacity</span>
+                    <select id="tonnage-range">
+                        <option value="all">Any capacity</option>
+                        <option value="0.5-1">0.5–1 ton</option>
+                        <option value="1-1.5">1–1.5 ton</option>
+                        <option value="1.5-2">1.5–2 ton</option>
+                        <option value="2-2.5">2–2.5 ton</option>
+                        <option value="2.5+">Above 2.5 ton</option>
+                    </select>
+                </label>
+
+                <label class="field price-field">
+                    <span class="field-label"><span>Max price</span><strong id="price-value">No limit</strong></span>
+                    <input id="price" type="range" min="0" max="100000" step="500" value="100000">
+                </label>
+            </div>
+
+            <div class="secondary-filters">
+                <label class="field stars-field">
+                    <span class="field-label">Stars</span>
+                    <select id="stars">
+                        <option value="all">Any</option>
+                        <option value="5">5 star</option>
+                        <option value="4">4 star</option>
+                        <option value="3">3 star</option>
+                        <option value="2">2 star</option>
+                    </select>
+                </label>
+
+                <label class="field range-field">
+                    <span class="field-label"><span>Min. ISEER</span><strong id="iseer-value">Any</strong></span>
+                    <input id="iseer" type="range" min="0" max="6" step="0.1" value="0">
+                </label>
+
+                <label class="field range-field">
+                    <span class="field-label"><span>Max noise</span><strong id="noise-value">No limit</strong></span>
+                    <input id="noise" type="range" min="20" max="60" step="1" value="60">
+                </label>
+            </div>
+
+            <div class="brand-filter">
+                <div class="brand-heading">
+                    <span class="field-label">Brand</span>
+                    <span class="brand-hint" id="brand-hint">All</span>
+                </div>
+                <div class="brand-row">
+                    <div class="brand-options" id="brand-options" role="group" aria-label="Filter by brand"></div>
+                    <button class="brand-toggle" id="brand-toggle" type="button" aria-label="Show all brands"
+                        aria-expanded="false" aria-controls="brand-options" title="Show all brands">
+                        <span class="brand-chevron" aria-hidden="true">▼</span>
+                    </button>
+                </div>
+            </div>
+            <details class="site-notes">
+                <summary>Site notes</summary>
+                <p>Prices are catalogue snapshots from their recorded check dates and may differ from current Amazon
+                    prices, seller offers or delivery charges. Specifications have been compiled from available
+                    manufacturer and retailer sources; some details may be unavailable, inconsistent or subject to
+                    revision. Data collection and organisation were assisted by an LLM, so important specifications
+                    should be checked against the original sources before purchase. Representative product images are
+                    sourced from third-party websites, are not owned by this site and remain the property of their
+                    respective owners.</p>
+            </details>
+        </section>
+
+
+
+        <section class="results-section" aria-live="polite">
+            <div class="results-toolbar">
+                <div>
+                    <h2>Available models</h2>
+                    <p class="results-count" id="results-count">Showing all models</p>
+                </div>
+                <label class="sort-control">
+                    <select id="sort">
+                        <option value="default">Default order</option>
+                        <option value="price-asc">Price: low to high</option>
+                        <option value="price-desc">Price: high to low</option>
+                        <option value="iseer-desc">ISEER: high to low</option>
+                        <option value="capacity-asc">Capacity: low to high</option>
+                        <option value="noise-asc">Quietest reported first</option>
+                        <option value="name-asc">Brand and model</option>
+                    </select>
+                </label>
+            </div>
+
+            <div class="product-grid" id="product-grid"></div>
+
+            <div class="empty-state" id="empty-state" hidden>
+                <h3>No models match these filters.</h3>
+                <p>Try changing your filters or reset them.</p>
+                <button class="reset-button" id="empty-reset" type="button">Clear filters</button>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>
